@@ -1,0 +1,258 @@
+/* ==========================================================
+   commun.css : styles communs à toutes les pages
+   (header, menu, footer, couleurs et police)
+   Équipe Pixel Rouge, IN1B, b07
+   ========================================================== */
+
+/* ---------- Variables : charte graphique ---------- */
+:root {
+    --rouge: #c8102e;
+    --rouge-fonce: #8f0b21;
+    --rouge-clair: #f7d9de;
+    --blanc: #ffffff;
+    --noir: #1a1a1a;
+    --gris: #5f6368;
+    --gris-clair: #f2f2f2;
+    --police: "Montserrat", Arial, Helvetica, sans-serif;
+    --largeur-max: 1200px;
+}
+
+/* ---------- Base ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--police);
+    color: var(--noir);
+    background-color: var(--blanc);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: var(--largeur-max);
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Lien d'évitement (accessibilité clavier) */
+.lien-evitement {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    padding: 0.5rem 1rem;
+    background-color: var(--noir);
+    color: var(--blanc);
+    z-index: 10;
+}
+
+.lien-evitement:focus {
+    left: 0;
+}
+
+/* ---------- Header ---------- */
+.entete {
+    background-color: var(--blanc);
+    border-top: 6px solid var(--rouge);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.entete-logos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: var(--largeur-max);
+    margin: 0 auto;
+    padding: 0.75rem 1rem;
+    gap: 1rem;
+}
+
+.logos-gauche {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.logos-gauche a,
+.logo-droite a {
+    display: block;
+}
+
+.logo {
+    display: block;
+    height: 70px;
+    width: auto;
+}
+
+/* ---------- Menu de navigation ---------- */
+.menu {
+    background-color: var(--rouge);
+}
+
+.menu ul {
+    display: flex;
+    max-width: var(--largeur-max);
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+/* 3 parties réparties équitablement */
+.menu li {
+    flex: 1;
+}
+
+.menu a {
+    display: block;
+    padding: 1rem 0.5rem;
+    text-align: center;
+    color: var(--blanc);
+    font-weight: 600;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: background-color 0.2s;
+}
+
+.menu li + li a {
+    border-left: 1px solid var(--rouge-fonce);
+}
+
+.menu a:hover,
+.menu a:focus {
+    background-color: var(--rouge-fonce);
+}
+
+/* Page en cours */
+.menu a[aria-current="page"] {
+    background-color: var(--noir);
+}
+
+/* ---------- Footer ---------- */
+.pied {
+    background-color: var(--noir);
+    color: var(--gris-clair);
+    border-top: 6px solid var(--rouge);
+}
+
+.pied-contenu {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    max-width: var(--largeur-max);
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.pied-bloc {
+    flex: 1;
+}
+
+.pied-bloc h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.1rem;
+    color: var(--blanc);
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--rouge);
+    padding-bottom: 0.4rem;
+}
+
+.pied-bloc ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pied-bloc p {
+    margin: 0 0 0.5rem;
+}
+
+.pied a {
+    color: var(--blanc);
+}
+
+.pied a:hover,
+.pied a:focus {
+    color: var(--rouge-clair);
+}
+
+/* Partie entreprise, tout à droite */
+.pied-equipe {
+    text-align: right;
+}
+
+.nom-equipe {
+    font-weight: 700;
+    color: var(--rouge-clair);
+}
+
+.pied-copyright {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    text-align: center;
+    font-size: 0.85rem;
+    background-color: var(--rouge-fonce);
+    color: var(--blanc);
+}
+
+/* ---------- Focus visible (accessibilité) ---------- */
+a:focus-visible {
+    outline: 3px solid var(--rouge-clair);
+    outline-offset: 2px;
+}
+
+/* ---------- Responsive ---------- */
+/* Tablette */
+@media (max-width: 900px) {
+    .logo {
+        height: 55px;
+    }
+
+    .pied-contenu {
+        flex-wrap: wrap;
+    }
+
+    .pied-bloc {
+        flex: 1 1 40%;
+    }
+}
+
+/* Téléphone */
+@media (max-width: 600px) {
+    .entete-logos {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .logo {
+        height: 45px;
+    }
+
+    .menu ul {
+        flex-direction: column;
+    }
+
+    .menu li + li a {
+        border-left: none;
+        border-top: 1px solid var(--rouge-fonce);
+    }
+
+    .pied-contenu {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .pied-equipe {
+        text-align: left;
+    }
+}
