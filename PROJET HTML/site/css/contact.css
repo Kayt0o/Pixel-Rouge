@@ -1,0 +1,149 @@
+/* Page Contact — Dwayne. Charger cette feuille après commun.css. */
+.page-contact {
+    max-width: 52rem;
+    padding: clamp(2rem, 5vw, 4rem) 1rem;
+}
+
+.page-contact .contact-titre {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.page-contact h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+}
+
+.page-contact .contact-titre p {
+    margin: 0.6rem 0 0;
+    color: var(--gris);
+}
+
+.page-contact h2 {
+    margin: 0 0 1.5rem;
+    font-size: 1.4rem;
+    line-height: 1.3;
+}
+
+/* Formulaire */
+.page-contact .contact-cadre,
+.page-contact .contact-confirmation {
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    border: 1px solid #d5d5d5;
+    border-radius: 12px;
+    background-color: var(--blanc);
+}
+
+.page-contact form,
+.page-contact .contact-identite,
+.page-contact .contact-acces {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.page-contact .contact-identite,
+.page-contact .contact-acces {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.page-contact .contact-champ {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.page-contact label {
+    font-weight: 600;
+}
+
+.page-contact input,
+.page-contact textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--gris);
+    border-radius: 6px;
+    background-color: var(--blanc);
+    color: var(--noir);
+    font: inherit;
+}
+
+.page-contact textarea {
+    min-height: 14rem;
+    resize: vertical;
+}
+
+.page-contact :focus-visible {
+    outline: 3px solid var(--rouge-fonce);
+    outline-offset: 3px;
+}
+
+.page-contact .contact-bouton {
+    display: inline-block;
+    justify-self: start;
+    padding: 0.85rem 1.75rem;
+    border: 0;
+    border-radius: 6px;
+    background-color: var(--rouge);
+    color: var(--blanc);
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.page-contact .contact-bouton:hover {
+    background-color: var(--rouge-fonce);
+}
+
+/* Accès au campus */
+.page-contact .contact-campus {
+    margin-top: 3rem;
+}
+
+.page-contact .contact-acces {
+    align-items: start;
+}
+
+.page-contact .contact-acces img {
+    display: block;
+    width: 100%;
+    border-radius: 6px;
+}
+
+.page-contact address {
+    margin-bottom: 1rem;
+    font-style: normal;
+}
+
+/* Confirmation après validation du formulaire */
+.page-contact .contact-confirmation {
+    display: none;
+    text-align: center;
+}
+
+.page-contact .contact-confirmation:target {
+    display: block;
+}
+
+.page-contact .contact-confirmation:target + .contact-contenu {
+    display: none;
+}
+
+.page-contact .contact-confirmation p {
+    margin: 1rem 0 1.5rem;
+    color: var(--gris);
+}
+
+/* Sur téléphone, les champs et les renseignements passent sur une colonne. */
+@media (max-width: 600px) {
+    .page-contact .contact-identite,
+    .page-contact .contact-acces {
+        grid-template-columns: 1fr;
+    }
+
+    .page-contact .contact-bouton {
+        width: 100%;
+    }
+}
