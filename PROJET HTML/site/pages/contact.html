@@ -8,12 +8,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;display=swap">
     <link rel="stylesheet" href="../css/commun.css">
+    <link rel="stylesheet" href="../css/commun.css">
+    <link rel="stylesheet" href="../css/contact.css">
 </head>
 <body>
     <!-- Lien d'évitement -->
     <a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
-    <!-- ========== Header ========== -->
+    <!-- Header -->
     <header class="entete">
         <div class="entete-logos">
             <div class="logos-gauche">
@@ -41,13 +43,77 @@
         </nav>
     </header>
 
-    <!-- ========== Contenu de la page ========== -->
-    <main id="contenu">
-        <h1>Nous contacter</h1>
-        <p>Contenu de la page à ajouter ici.</p>
+    <!-- Page Contact -->
+    <main id="contenu" class="page-contact">
+
+        <!-- Confirmation affichée après validation du formulaire -->
+        <section id="confirmation" class="contact-confirmation" tabindex="-1">
+            <h1>Votre message a bien été envoyé.</h1>
+            <p>Envoi simulé dans le cadre du mini-projet.</p>
+            <a class="contact-bouton" href="contact.html">Revenir au formulaire</a>
+        </section>
+
+        <!-- Formulaire et renseignements -->
+        <div class="contact-contenu">
+            <div class="contact-titre">
+                <h1>Nous contacter</h1>
+                <p>Département Informatique · IUT de Toulouse</p>
+            </div>
+
+            <section class="contact-cadre">
+                <h2>Écrire au département</h2>
+
+                <form action="contact.html#confirmation" method="get">
+                    <div class="contact-identite">
+                        <div class="contact-champ">
+                            <label for="prenom">Prénom</label>
+                            <input type="text" id="prenom" autocomplete="given-name" required>
+                        </div>
+
+                        <div class="contact-champ">
+                            <label for="nom">Nom</label>
+                            <input type="text" id="nom" autocomplete="family-name" required>
+                        </div>
+                    </div>
+
+                    <div class="contact-champ">
+                        <label for="email">Adresse mail</label>
+                        <input type="email" id="email" autocomplete="email" required>
+                    </div>
+
+                    <div class="contact-champ">
+                        <label for="message">Message</label>
+                        <textarea id="message" rows="8" required></textarea>
+                    </div>
+
+                    <button class="contact-bouton" type="submit">Envoyer</button>
+                </form>
+            </section>
+
+            <!-- Accès au campus -->
+            <section class="contact-campus">
+                
+
+                    <div>
+                        <address>
+                            <strong>Département Informatique</strong><br>
+                            133 B, avenue de Rangueil<br>
+                            31077 Toulouse Cedex 4
+                        </address>
+
+                        <a href="https://iut.utoulouse.fr/medias/photo/plan-rangueil-titre-20250122-web_1764858523314-jpg?ID_FICHE=1057389">
+                            <img
+                                src="https://iut.utoulouse.fr/medias/photo/plan-rangueil-titre-20250122-web_1764858523314-jpg?ID_FICHE=1057389"
+                                alt="Agrandir le plan du campus de Rangueil"
+                                loading="lazy">
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
     </main>
 
-    <!-- ========== Footer ========== -->
+    <!-- Footer -->
     <footer class="pied">
         <div class="pied-contenu">
             <!-- Plan du site -->
