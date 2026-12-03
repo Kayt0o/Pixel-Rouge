@@ -67,31 +67,75 @@ img {
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
+/* Pleine largeur : logos collés à gauche, titre collé à droite */
 .entete-logos {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    max-width: var(--largeur-max);
-    margin: 0 auto;
-    padding: 0.75rem 1rem;
-    gap: 1rem;
-}
-
-.logos-gauche {
-    display: flex;
-    align-items: center;
+    padding: 1rem 1.5rem;
     gap: 1.5rem;
 }
 
-.logos-gauche a,
-.logo-droite a {
-    display: block;
+/* République française, Université puis IUT, séparés par un filet vertical */
+.logos-gauche {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
 }
 
+.logos-gauche a {
+    display: block;
+    transition: opacity 0.2s;
+}
+
+.logos-gauche > * + * {
+    padding-left: 1.75rem;
+    border-left: 1px solid #d9d9d9;
+}
+
+.logos-gauche a:hover {
+    opacity: 0.8;
+}
+
+/* Les deux images ont le même format (140 px de haut, fond transparent) :
+   une seule hauteur suffit pour qu'elles soient à la même échelle */
 .logo {
     display: block;
-    height: 70px;
+    height: 64px;
     width: auto;
+}
+
+/* Nom de la formation, à droite de l'en-tête */
+.entete-titre {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding-right: 0.25rem;
+    line-height: 1.2;
+    text-align: right;
+}
+
+.titre-formation {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--noir);
+}
+
+.titre-formation::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 3px;
+    margin: 0.4rem 0 0.35rem auto;
+    background-color: var(--rouge);
+}
+
+.sous-titre-formation {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--gris);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
 }
 
 /* ---------- Menu de navigation ---------- */
@@ -215,7 +259,19 @@ a:focus-visible {
 /* Tablette */
 @media (max-width: 900px) {
     .logo {
-        height: 55px;
+        height: 52px;
+    }
+
+    .logos-gauche {
+        gap: 1.25rem;
+    }
+
+    .logos-gauche > * + * {
+        padding-left: 1.25rem;
+    }
+
+    .titre-formation {
+        font-size: 1.1rem;
     }
 
     .pied-contenu {
@@ -230,12 +286,25 @@ a:focus-visible {
 /* Téléphone */
 @media (max-width: 600px) {
     .entete-logos {
-        flex-wrap: wrap;
         justify-content: center;
+        padding: 0.75rem 1rem;
     }
 
     .logo {
-        height: 45px;
+        height: 42px;
+    }
+
+    .logos-gauche {
+        gap: 1rem;
+    }
+
+    .logos-gauche > * + * {
+        padding-left: 1rem;
+    }
+
+    /* Sur téléphone, on garde seulement les deux logos */
+    .entete-titre {
+        display: none;
     }
 
     .menu ul {
